@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto 4</title>
+  <style>
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .modal-overlay.show {
+      display: block;
+    }
+    .modal-box {
+      background: white;
+      width: 90%; max-width: 400px;
+      margin: 100px auto;
+      padding: 20px;
+      border-radius: 10px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      right: 12px; top: 8px;
+      font-size: 24px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>Modal Interactivo</h2>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Volver</a></li>
+    </ul>
+  </nav>
+
+  <button id="openBtn">Abrir Modal</button>
+
+  <div id="modal" class="modal-overlay">
+    <div class="modal-box">
+      <button id="closeBtn" class="modal-close">×</button>
+      <h3>Holiwis</h3>
+      <p>¿Cómo va tu día?</p>
+      <input id="answer" placeholder="Escribe tu respuesta">
+      <button id="sendBtn">Enviar</button>
+      <p id="responseMsg"></p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const openBtn = document.getElementById("openBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const sendBtn = document.getElementById("sendBtn");
+    const answerInput = document.getElementById("answer");
+    const responseMsg = document.getElementById("responseMsg");
+
+    // Mostrar modal al cargar la página
+    window.addEventListener("load", () => {
+      modal.classList.add("show");
+    });
+
+    // Abrir modal con botón
+    openBtn.addEventListener("click", () => {
+      modal.classList.add("show");
+    });
+
+    // Cerrar modal
+    closeBtn.addEventListener("click", () => {
+      modal.classList.remove("show");
+    });
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.classList.remove("show");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        modal.classList.remove("show");
+      }
+    });
+
+    const positivas = ["bien","feliz","excelente","perfecto","genial","contento","alegre","tranquilo","hermoso"];
+    const negativas = ["mal","triste","cansado","horrible","terrible","fatal","estresado","estresante"];
+
+    // Función para procesar la respuesta
+    function procesarRespuesta() {
+      let respuesta = answerInput.value.trim().toLowerCase();
+      respuesta = respuesta.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      let mensaje = "No sé si eso es bueno o malo... Como sea, asegúrate de cuidar de tu salud, es importante";
+
+      if (positivas.some(p => respuesta.includes(p))) {
+        mensaje = "¡Me alegra que estés bien!";
+      } else if (negativas.some(n => respuesta.includes(n))) {
+        mensaje = "Ánimo, todo mejorará pronto.";
+      }
+
+      responseMsg.textContent = mensaje;
+    }
+
+    // Enviar con botón
+    sendBtn.addEventListener("click", procesarRespuesta);
+
+    // Enviar con Enter
+    answerInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        procesarRespuesta();
+      }
+    });
+  </script>
+</body>
+</html>

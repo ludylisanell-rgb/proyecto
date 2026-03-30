@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto 2</title>
+</head>
+<body>
+  <h2>Conteo</h2>
+
+  <nav>
+    <ul>
+      <li>
+        <a href="index.html">Volver</a>
+      </li>
+    </ul>
+  </nav>
+
+  <p id="count" style="font-size:40px;">0</p>
+  <p id="message"></p> 
+
+  <button id="btnPlus">+</button>
+  <button id="btnMinus">-</button>
+  <button id="btnReset">Reset</button>
+  <button id="btnSave">Save</button>
+  <button id="btnLoad">Load</button>
+
+  <script>
+    let count = 0;
+    const MAX = 50;
+    let intervalId = null; 
+
+    document.getElementById("btnPlus").addEventListener("click", increaseCount);
+    document.getElementById("btnMinus").addEventListener("click", decreaseCount);
+    document.getElementById("btnReset").addEventListener("click", resetCount);
+    document.getElementById("btnSave").addEventListener("click", saveCount);
+    document.getElementById("btnLoad").addEventListener("click", loadCount);
+
+    function updateCount() {
+      document.getElementById("count").innerHTML = count;
+
+      let msg = "";
+      if (count === MAX) {
+        msg = "¡Has alcanzado el límite de " + MAX + "!";
+      } else if (count % 10 === 0 && count !== 0) {
+        msg = "¡Bien hecho, llegaste a " + count + "!";
+      } else if (count < 0) {
+        msg = "¡Cuidado! El contador está en negativo.";
+      }
+      document.getElementById("message").innerHTML = msg;
+    }
+
+    function increaseCount() {
+      if (count < MAX) {
+        count++;
+        updateCount();
+      }
+    }
+
+    function decreaseCount() {
+      count--;
+      updateCount();
+    }
+
+    function resetCount() {
+      count = 0;
+      updateCount();
+    }
+
+    function saveCount() {
+      localStorage.setItem("count", count);
+    }
+
+    function loadCount() {
+      let saved = localStorage.getItem("count");
+      if (saved !== null) {
+        count = Number(saved);
+        if (count > MAX) count = MAX;
+      }
+      updateCount();
+    }
+
+    document.getElementById("btnPlus").addEventListener("mousedown", () => {
+      intervalId = setInterval(increaseCount, 150);
+    });
+    document.getElementById("btnPlus").addEventListener("mouseup", () => {
+      clearInterval(intervalId);
+    });
+    document.getElementById("btnPlus").addEventListener("mouseleave", () => {
+      clearInterval(intervalId);
+    });
+
+    document.getElementById("btnMinus").addEventListener("mousedown", () => {
+        intervalId = setInterval(decreaseCount, 150); 
+    });
+    document.getElementById("btnMinus").addEventListener("mouseup", () => {
+        clearInterval(intervalId);
+    });
+    document.getElementById("btnMinus").addEventListener("mouseleave", () => {
+        clearInterval(intervalId);
+    });
+
+    updateCount();
+  </script>
+</body>
+</html>

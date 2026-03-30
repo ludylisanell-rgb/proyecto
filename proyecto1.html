@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto 1</title>
+    <style>
+    #count {
+      font-size: 40px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Conteo</h2>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Volver</a></li>
+    </ul>
+  </nav>
+
+  <p id="count">0</p>
+  <p id="message"></p>
+
+  <button onclick="increaseCount()">+</button>
+  <button onclick="decreaseCount()">-</button>
+  <button onclick="resetCount()">Reset</button>
+  <button onclick="saveCount()">Save</button>
+  <button onclick="loadCount()">Load</button>
+
+  <script>
+    let count = 0;
+
+    function updateCount() {
+      let display = document.getElementById("count");
+      display.innerHTML = count;
+
+      // Cambiar color según valor
+      if (count > 0) display.style.color = "green";
+      else if (count < 0) display.style.color = "red";
+      else display.style.color = "blue";
+
+      // Mostrar mensajes especiales
+      let msg = "";
+      if (count === 10) msg = "¡Has llegado a 10!";
+      else if (count === 25) msg = "¡Vas a la mitad del camino!";
+      else if (count === 50) msg = "¡Has alcanzado el límite!";
+      else if (count < 0) msg = "¡Oh no, el conteo está en negativo!";
+      document.getElementById("message").innerHTML = msg;
+    }
+
+    function increaseCount() {
+      if (count < 50) {
+        count++;
+        updateCount();
+      }
+    }
+
+    function decreaseCount() {
+      count--;
+      updateCount();
+    }
+
+    function resetCount() {
+      count = 0;
+      updateCount();
+    }
+
+    function saveCount() {
+      localStorage.setItem("count", count);
+    }
+
+    function loadCount() {
+      let saved = localStorage.getItem("count");
+      if (saved !== null) {
+        count = Number(saved);
+      }
+      updateCount();
+    }
+  </script>
+</body>
+</html>
